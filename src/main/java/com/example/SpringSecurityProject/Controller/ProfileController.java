@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ProfileController {
     private final ProfileServiceImplementation profileServiceImplementation;
+
     private final EmailService emailService;
+
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public ProfileResponse register(@Valid @RequestBody ProfileRequest request){
@@ -24,9 +26,9 @@ public class ProfileController {
         emailService.sendWelcomeEmail(response.getEmail(), response.getUsername());
         return response;
     }
+
     @GetMapping("/profile")
     public ProfileResponse getProfile(@CurrentSecurityContext(expression = "authentication.name")String email){
         return profileServiceImplementation.getProfile(email);
     }
-
 }

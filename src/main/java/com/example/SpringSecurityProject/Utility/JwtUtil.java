@@ -30,6 +30,7 @@ public class JwtUtil {
                 .signWith(SignatureAlgorithm.HS256,SECRET_KEY)
                 .compact();
     }
+
     private Claims extractAllClaim(String token){
         return Jwts.parser()
                 .setSigningKey(SECRET_KEY)

@@ -19,10 +19,11 @@ import java.util.concurrent.ThreadLocalRandom;
 @Service
 @RequiredArgsConstructor
 public class ProfileServiceImplementation implements ProfileService{
-    @Autowired
+//    @Autowired
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
+
     @Override
     public ProfileResponse createProfile(ProfileRequest request) {
         UserEntity newProfile = convertTouserEntity(request);
